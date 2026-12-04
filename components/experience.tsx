@@ -1,130 +1,101 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { BsPatchCheckFill } from 'react-icons/bs';
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
+import { LuMapPin } from "react-icons/lu";
+import { experience } from "@/lib/data";
+import { Reveal, SectionHeading } from "./ui";
 
-const Experience = () => {
-  const [ref, inView] = useInView({
-    threshold: 0.1,
-    triggerOnce: true
-  });
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.3
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-        ease: 'easeOut'
-      }
-    }
-  };
-
-  const cardVariants = {
-    hover: {
-      y: -8,
-      boxShadow: "0 12px 24px rgba(95, 0, 241, 0.25)",
-      borderColor: "#5F00F1",
-      transition: { duration: 0.3, ease: 'easeOut' }
-    }
-  };
-
-  const skillItemVariants = {
-    hover: {
-      scale: 1.05,
-      x: 5,
-      transition: { duration: 0.2 }
-    }
-  };
-
-  const categories = [
-    {
-      title: "Languages",
-      skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "Python", "Go", "YAML", "Markdown"]
-    },
-    {
-      title: "Frontend Development",
-      skills: ["React.js", "Next.js", "Tailwind CSS", "Material UI", "Redux", "GraphQL", "Vue.js", "Nuxt.js", "Axios", "Jest"]
-    },
-    {
-      title: "Backend Development",
-      skills: ["Node.js", "Express.js", "NestJS", "GraphQL", "REST APIs", "JWT", "WebSocket", "MQTT", "Serverless"]
-    },
-    {
-      title: "Databases",
-      skills: ["MongoDB", "PostgreSQL", "MySQL", "MSSQL", "DynamoDB", "Firebase", "Prisma", "TypeORM"]
-    },
-    {
-      title: "Cloud & DevOps",
-      skills: ["AWS", "Vercel", "Docker", "Kubernetes", "CI/CD", "Terraform", "Serverless", "Lambda", "S3", "CloudFront"]
-    },
-    {
-      title: "Tools & Methods",
-      skills: ["Git", "GitHub", "Bitbucket", "Jira", "Agile", "Scrum", "TDD", "Postman", "Swagger", "Figma"]
-    }
-  ];
+export default function Experience() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section id="experience" className="py-20 px-4 sm:px-8 lg:px-16 max-w-7xl mx-auto">
-      <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={inView ? "visible" : "hidden"}
-        variants={containerVariants}
-        className="w-full"
-      >
-        <motion.div variants={itemVariants} className="text-center mb-16">
-          <h5 className="text-lg sm:text-xl text-purple-400 font-medium mb-2">What Skills I Have</h5>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
-            MY EXPERTISE
-          </h1>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-pink-600 mx-auto mt-4 rounded-full" />
-        </motion.div>
+    <section id="experience" className="relative mx-auto max-w-6xl px-5 py-24 md:py-32">
+      <SectionHeading
+        eyebrow="Experience"
+        title={
+          <>
+            Where I&apos;ve <span className="text-gradient">shipped</span>.
+          </>
+        }
+        sub="Five teams, one focus: getting complex systems to production and keeping them fast."
+      />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categories.map((category, index) => (
-            <motion.div
-              key={index}
-              whileHover="hover"
-              variants={cardVariants}
-              className="bg-gradient-to-br from-[#120b29] to-[#1e0f4d] rounded-xl p-6 border border-[#2a1b5e] shadow-lg"
-            >
-              <h3 className="text-center text-xl sm:text-2xl mb-6 font-medium text-white">
-                {category.title}
-              </h3>
-              <div className="grid grid-cols-2 gap-4">
-                {category.skills.map((skill, skillIndex) => (
-                  <motion.div
-                    key={skillIndex}
-                    variants={skillItemVariants}
-                    whileHover="hover"
-                    className="flex items-center py-2 px-3 rounded-lg hover:bg-[#2a1b5e]/50 transition-colors"
-                  >
-                    <BsPatchCheckFill className='text-purple-400 text-lg flex-shrink-0' />
-                    <span className='ml-3 text-gray-200 text-sm sm:text-base'>{skill}</span>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
+      <div ref={ref} className="relative">
+        {/* Timeline rail */}
+        <div aria-hidden className="absolute left-[11px] top-2 bottom-2 w-px bg-line md:left-[calc(30%+11px)]" />
+        <motion.div
+          aria-hidden
+          style={{ scaleY: progress }}
+          className="absolute left-[11px] top-2 bottom-2 w-px origin-top bg-gradient-to-b from-accent via-accent-soft to-accent-2 md:left-[calc(30%+11px)]"
+        />
+
+        <ol className="space-y-8">
+          {experience.map((job, i) => (
+            <li key={`${job.company}-${job.period}`} className="relative grid gap-4 md:grid-cols-[30%_1fr]">
+              {/* Meta column (desktop) */}
+              <Reveal className="hidden pr-10 pt-6 text-right md:block">
+                <p className="font-mono text-sm text-accent-ink">{job.period}</p>
+                <p className="mt-1 flex items-center justify-end gap-1 text-sm text-subtle">
+                  <LuMapPin className="text-xs" /> {job.location}
+                </p>
+              </Reveal>
+
+              {/* Node */}
+              <span
+                aria-hidden
+                className="absolute left-0 top-7 grid h-6 w-6 place-items-center rounded-full border border-line bg-bg md:left-[30%]"
+              >
+                <span
+                  className={`h-2.5 w-2.5 rounded-full ${job.current ? "live-dot bg-accent-2" : "bg-accent"}`}
+                />
+              </span>
+
+              <Reveal delay={i * 0.04} className="pl-10 md:pl-12">
+                <article
+                  className={`glass rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7 ${
+                    job.current ? "ring-1 ring-[color-mix(in_oklab,var(--accent)_45%,transparent)]" : ""
+                  }`}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <h3 className="font-display text-xl font-semibold tracking-tight">{job.role}</h3>
+                      <p className="mt-0.5 font-medium text-accent-ink">{job.company}</p>
+                    </div>
+                    {job.current && (
+                      <span className="chip !border-transparent bg-[color-mix(in_oklab,var(--accent-2)_16%,transparent)] !text-accent-2">
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent-2" /> Current
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2 font-mono text-xs text-subtle md:hidden">
+                    {job.period} · {job.location}
+                  </p>
+
+                  <ul className="mt-5 space-y-2.5">
+                    {job.points.map((p) => (
+                      <li key={p} className="flex gap-3 leading-relaxed text-muted">
+                        <span aria-hidden className="mt-[0.6rem] h-1 w-3 shrink-0 rounded-full bg-accent/70" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {job.tags.map((t) => (
+                      <span key={t} className="chip">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </Reveal>
+            </li>
           ))}
-        </div>
-      </motion.div>
+        </ol>
+      </div>
     </section>
   );
-};
-
-export default Experience;
+}

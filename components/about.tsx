@@ -1,163 +1,68 @@
-'use client';
+import { LuBrainCircuit, LuCloud, LuGraduationCap, LuNetwork, LuRocket } from "react-icons/lu";
+import { education, stats, strengths } from "@/lib/data";
+import { Reveal, SectionHeading, TiltCard } from "./ui";
 
-import React from 'react';
-import { FaAward, FaCode } from 'react-icons/fa';
-import { FiUsers } from 'react-icons/fi';
-import { VscFolderLibrary } from 'react-icons/vsc';
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
+const icons = {
+  design: LuNetwork,
+  agents: LuBrainCircuit,
+  cloud: LuCloud,
+  ownership: LuRocket,
+} as const;
 
-const About = () => {
-  const [ref, inView] = useInView({
-    threshold: 0.1,
-    triggerOnce: true
-  });
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  const cardVariants = {
-    hover: {
-      y: -10,
-      boxShadow: "0 10px 25px rgba(95, 0, 241, 0.3)",
-      transition: {
-        duration: 0.3,
-        ease: "easeOut"
-      }
-    }
-  };
-
+export default function About() {
   return (
-    <section id='about' className='py-20 px-4 sm:px-8 lg:px-16 max-w-7xl mx-auto'>
-      <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={inView ? "visible" : "hidden"}
-        variants={containerVariants}
-        className="w-full"
-      >
-        <motion.div variants={itemVariants} className='flex items-center justify-center mb-16'>
-          <div className='text-center'>
-            <h5 className='text-lg sm:text-xl text-purple-400 font-medium mb-2'>Get To Know</h5>
-            <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600'>
-              About Me
-            </h1>
-            <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-pink-600 mx-auto mt-4 rounded-full" />
-          </div>
-        </motion.div>
+    <section id="about" className="relative mx-auto max-w-6xl px-5 py-24 md:py-28">
+      <SectionHeading
+        eyebrow="About"
+        title={
+          <>
+            I build systems that <span className="text-gradient">scale and stay up</span>.
+          </>
+        }
+        sub="I've spent five years across startups and enterprise, owning products end to end. These days my work centres on agentic AI and cloud architecture: making LLM systems reliable enough for real traffic."
+      />
 
-        <div className="flex flex-col lg:flex-row gap-12 items-center">
-          <motion.div 
-            variants={itemVariants}
-            className="lg:w-1/2 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6"
-          >
-            <motion.article 
-              variants={cardVariants}
-              whileHover="hover"
-              className="about__card bg-gradient-to-br from-[#120b29] to-[#1e0f4d] rounded-xl p-6 text-center border border-[#2a1b5e] shadow-lg"
-            >
-              <div className="bg-[#2a1b5e] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FaAward className='text-purple-400 text-2xl' />
-              </div>
-              <h5 className="text-white font-medium text-lg mb-2">Experience</h5>
-              <div className="text-purple-200">4+ Years Working</div>
-            </motion.article>
+      {/* Impact numbers */}
+      <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <Reveal key={s.label} delay={i * 0.06}>
+            <div className="glass h-full rounded-3xl p-6">
+              <p className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{s.value}</p>
+              <p className="mt-2 text-sm leading-snug text-muted">{s.label}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
 
-            <motion.article 
-              variants={cardVariants}
-              whileHover="hover"
-              className="about__card bg-gradient-to-br from-[#120b29] to-[#1e0f4d] rounded-xl p-6 text-center border border-[#2a1b5e] shadow-lg"
-            >
-              <div className="bg-[#2a1b5e] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FiUsers className='text-purple-400 text-2xl' />
-              </div>
-              <h5 className="text-white font-medium text-lg mb-2">Clients</h5>
-              <div className="text-purple-200">18+ Worldwide</div>
-            </motion.article>
+      {/* What I bring */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {strengths.map((f, i) => {
+          const Icon = icons[f.key];
+          return (
+            <Reveal key={f.key} delay={i * 0.06}>
+              <TiltCard className="p-6" intensity={8}>
+                <span className="mb-5 grid h-11 w-11 place-items-center rounded-2xl bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] text-lg text-accent">
+                  <Icon />
+                </span>
+                <h3 className="font-display text-lg font-semibold tracking-tight">{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{f.text}</p>
+              </TiltCard>
+            </Reveal>
+          );
+        })}
+      </div>
 
-            <motion.article 
-              variants={cardVariants}
-              whileHover="hover"
-              className="about__card bg-gradient-to-br from-[#120b29] to-[#1e0f4d] rounded-xl p-6 text-center border border-[#2a1b5e] shadow-lg"
-            >
-              <div className="bg-[#2a1b5e] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <VscFolderLibrary className='text-purple-400 text-2xl' />
-              </div>
-              <h5 className="text-white font-medium text-lg mb-2">Projects</h5>
-              <div className="text-purple-200">70+ Completed</div>
-            </motion.article>
-
-            <motion.article 
-              variants={cardVariants}
-              whileHover="hover"
-              className="about__card bg-gradient-to-br from-[#120b29] to-[#1e0f4d] rounded-xl p-6 text-center border border-[#2a1b5e] shadow-lg"
-            >
-              <div className="bg-[#2a1b5e] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FaCode className='text-purple-400 text-2xl' />
-              </div>
-              <h5 className="text-white font-medium text-lg mb-2">Full Stack</h5>
-              <div className="text-purple-200">React, Node, Nest</div>
-            </motion.article>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="lg:w-1/2 w-full">
-            <motion.p 
-              className="text-gray-300 text-lg leading-relaxed mb-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-            >
-              I'm a logical and results-driven Full Stack Developer dedicated to building and optimizing user-focused web applications. With expertise in both frontend and backend technologies, I create seamless digital experiences that drive business growth.
-            </motion.p>
-            
-            <motion.p 
-              className="text-gray-300 text-lg leading-relaxed mb-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
-            >
-              Experienced in working with modern development tools and frameworks, I write clean, well-documented code that stands the test of time. My passion lies in solving complex problems with elegant solutions.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
-              className="flex justify-center lg:justify-start"
-            >
-              <a 
-                href="#contact" 
-                className="relative px-8 py-3 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium overflow-hidden group"
-              >
-                <span className="relative z-10">Let's Talk</span>
-                <span className="absolute inset-0 bg-gradient-to-r from-pink-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"></span>
-              </a>
-            </motion.div>
-          </motion.div>
+      <Reveal className="mt-4">
+        <div className="glass flex items-center gap-4 rounded-3xl px-6 py-5">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[color-mix(in_oklab,var(--accent-2)_14%,transparent)] text-lg text-accent-2">
+            <LuGraduationCap />
+          </span>
+          <p className="text-muted">
+            <span className="font-semibold text-fg">{education.degree}</span>, {education.school}
+            <span className="ml-2 font-mono text-xs text-subtle">{education.period}</span>
+          </p>
         </div>
-      </motion.div>
+      </Reveal>
     </section>
   );
 }
-
-export default About;

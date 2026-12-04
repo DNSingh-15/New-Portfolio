@@ -1,74 +1,287 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
+/* Theme is driven by data-theme on <html>, set before paint by the script in layout.tsx */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Palette: "Ember" — warm obsidian / ivory with amber → coral accents. */
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  color-scheme: light;
+  --bg: #f6f0e8;
+  --bg-elev: #fffdf9;
+  --fg: #1b130d;
+  --muted: #5c4d41;
+  --subtle: #7d6c5e;
+  --line: rgba(60, 35, 15, 0.12);
+  --glass: rgba(255, 255, 255, 0.38);
+  --glass-strong: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --glass-hi: rgba(255, 255, 255, 0.95);
+  --glass-lo: rgba(120, 60, 20, 0.1);
+  --accent: #d9480f;
+  --accent-soft: #f08c3a;
+  --accent-2: #d6336c;
+  --accent-ink: #b03a08;
+  --on-accent: #ffffff;
+  --btn-from: #f0782a;
+  --btn-to: #d6336c;
+  --shadow: 0 30px 60px -28px rgba(120, 50, 10, 0.3), 0 4px 12px rgba(120, 50, 10, 0.06);
+  --blob-1: rgba(255, 140, 50, 0.4);
+  --blob-2: rgba(240, 60, 110, 0.3);
+  --blob-3: rgba(255, 190, 90, 0.38);
+  --grid: rgba(90, 50, 20, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0809;
+  --bg-elev: #151012;
+  --fg: #f6eee8;
+  --muted: #b9aaa0;
+  --subtle: #8a7b72;
+  --line: rgba(255, 235, 220, 0.1);
+  --glass: rgba(255, 235, 220, 0.04);
+  --glass-strong: rgba(255, 235, 220, 0.09);
+  --glass-edge: rgba(255, 235, 220, 0.14);
+  --glass-hi: rgba(255, 235, 220, 0.34);
+  --glass-lo: rgba(0, 0, 0, 0.35);
+  --accent: #ffb454;
+  --accent-soft: #ffd890;
+  --accent-2: #ff6b8a;
+  --accent-ink: #ffc978;
+  --on-accent: #1d1206;
+  --btn-from: #ffc34d;
+  --btn-to: #ff7a59;
+  --shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.95), 0 6px 18px rgba(0, 0, 0, 0.35);
+  --blob-1: rgba(255, 150, 50, 0.3);
+  --blob-2: rgba(255, 60, 110, 0.24);
+  --blob-3: rgba(255, 190, 80, 0.16);
+  --grid: rgba(255, 220, 190, 0.06);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-2: var(--accent-2);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 30%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
+@layer components {
+  /* Frosted glass surface with a lit top edge for depth */
+  .glass {
+    background:
+      linear-gradient(135deg, var(--glass-strong) 0%, var(--glass) 45%, var(--glass) 100%);
+    backdrop-filter: blur(28px) saturate(190%) brightness(1.05);
+    -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.05);
+    border: 1px solid var(--glass-edge);
+    box-shadow:
+      var(--shadow),
+      inset 0 1px 0 0 var(--glass-hi),
+      inset 1px 0 0 0 color-mix(in oklab, var(--glass-hi) 35%, transparent),
+      inset 0 -24px 40px -28px var(--glass-lo);
+  }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .text-gradient {
+    background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    will-change: transform;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn-primary {
+    color: var(--on-accent);
+    background: linear-gradient(135deg, var(--btn-from), var(--btn-to));
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 12px 30px -12px var(--btn-to);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 18px 40px -14px var(--btn-to);
+  }
+  .btn-ghost {
+    color: var(--fg);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    background: color-mix(in oklab, var(--bg-elev) 60%, transparent);
+  }
+
+  .eyebrow {
+    font-family: var(--font-code), ui-monospace, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    background: color-mix(in oklab, var(--bg-elev) 70%, transparent);
+    border: 1px solid var(--line);
+    color: var(--fg);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field::placeholder {
+    color: var(--subtle);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
   }
 }
 
-@font-face {
-  font-family: "Eurostile";
-  src: url("../public/fonts/eurostile/regular.woff");
-  font-weight: 400;
-  font-style: normal;
+/* ---------- Ambient backdrop ---------- */
+.blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(80px);
+  will-change: transform;
+}
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8vw, 6vh, 0) scale(1.15); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
+  50% { transform: translate3d(-10vw, -4vh, 0) scale(0.9); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(4vw, -8vh, 0); }
 }
 
-@font-face {
-  font-family: "Eurostile";
-  src: url("../public/fonts/eurostile/semi-bold.woff");
-  font-weight: 600;
-  font-style: normal;
+/* 3D perspective grid floor */
+.grid-floor {
+  position: absolute;
+  inset: auto -50% 0 -50%;
+  height: 60vh;
+  transform: perspective(600px) rotateX(62deg);
+  transform-origin: bottom center;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to top, black 10%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to top, black 10%, transparent 80%);
+  animation: grid-move 3.5s linear infinite;
+}
+@keyframes grid-move {
+  to { background-position: 0 56px; }
 }
 
-@font-face {
-  font-family: "Eurostile";
-  src: url("../public/fonts/eurostile/bold.woff");
-  font-weight: 700;
-  font-style: normal;
+/* ---------- Portrait: orbiting tech + floating ---------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes spin-rev {
+  to { transform: rotate(-360deg); }
+}
+.orbit {
+  animation: spin var(--dur, 40s) linear infinite;
+}
+.orbit-rev {
+  animation: spin-rev var(--dur, 40s) linear infinite;
+}
+/* Keeps an icon upright while its parent orbit spins */
+.orbit .orbit-icon {
+  animation: spin-rev var(--dur, 40s) linear infinite;
+}
+.orbit-rev .orbit-icon {
+  animation: spin var(--dur, 40s) linear infinite;
 }
 
-.eurostile {
-  font-family: Eurostile;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
 }
 
-@keyframes slide-up {
-  0% {
-    transform: translateY(35px); 
-    opacity: 0;
+@keyframes glow {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.glow {
+  animation: glow 5s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent-2) 60%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.live-dot {
+  animation: pulse-dot 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
-  100% {
-    transform: translateY(0); 
-    opacity: 1; 
-  }
 }
-
-.animate-slide-up {
-  animation: slide-up 1s ease-out; 
-}
-

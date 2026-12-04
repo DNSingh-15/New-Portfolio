@@ -1,126 +1,59 @@
-'use client';
+import { BsGithub, BsLinkedin } from "react-icons/bs";
+import { SiLeetcode } from "react-icons/si";
+import { LuArrowUp } from "react-icons/lu";
+import { navLinks, profile } from "@/lib/data";
 
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { BsInstagram, BsGithub, BsLinkedin, BsTwitter } from 'react-icons/bs';
+export default function Footer() {
+  const socials = [
+    { href: profile.socials.linkedin, icon: BsLinkedin, label: "LinkedIn" },
+    { href: profile.socials.github, icon: BsGithub, label: "GitHub" },
+    { href: profile.socials.leetcode, icon: SiLeetcode, label: "LeetCode" },
+  ];
 
-const Footer = () => {
-    const [ref, inView] = useInView({
-        threshold: 0.1,
-        triggerOnce: true
-    });
+  return (
+    <footer className="relative mx-auto max-w-6xl px-5 pb-10">
+      <div className="glass rounded-3xl p-8 sm:p-10">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="font-display text-2xl font-semibold tracking-tight">{profile.name}</p>
+            <p className="mt-1 text-muted">
+              {profile.role} at {profile.company}
+            </p>
+          </div>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            {navLinks.map((l) => (
+              <a key={l.href} href={l.href} className="transition-colors hover:text-fg">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        </div>
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.3
-            }
-        }
-    };
-
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: {
-                duration: 0.5,
-                ease: "easeOut"
-            }
-        }
-    };
-
-    const iconVariants = {
-        hover: {
-            y: -5,
-            scale: 1.2,
-            color: "#d8b4fe",
-            transition: {
-                duration: 0.2
-            }
-        }
-    };
-
-    const linkVariants = {
-        hover: {
-            color: "#d8b4fe",
-            transition: {
-                duration: 0.2
-            }
-        }
-    };
-
-    return (
-        <footer className="bg-gradient-to-b from-[#120b29] to-[#1e0f4d] py-16 text-white mt-28 border-t border-[#2a1b5e]">
-            <motion.div
-                ref={ref}
-                initial="hidden"
-                animate={inView ? "visible" : "hidden"}
-                variants={containerVariants}
-                className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 text-center"
+        <div className="mt-10 flex flex-col-reverse items-start justify-between gap-6 border-t border-line pt-6 sm:flex-row sm:items-center">
+          <p className="text-sm text-subtle">© {new Date().getFullYear()} {profile.name}</p>
+          <div className="flex items-center gap-3">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-[var(--accent)] hover:text-accent"
+              >
+                <s.icon />
+              </a>
+            ))}
+            <a
+              href="#top"
+              aria-label="Back to top"
+              className="ml-2 grid h-10 w-10 place-items-center rounded-full bg-fg text-bg transition-transform hover:-translate-y-1"
             >
-                <motion.a
-                    href="#"
-                    variants={itemVariants}
-                    className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600 block mb-8"
-                >
-                    D N SINGH
-                </motion.a>
-
-                <motion.div
-                    variants={containerVariants}
-                    className="flex flex-wrap justify-center gap-6 mb-12 text-sm sm:text-base"
-                >
-                    {['Home', 'About', 'Experience', 'Portfolio', 'Testimonials', 'Contact'].map((item, index) => (
-                        <motion.div key={index} variants={itemVariants}>
-                            <motion.a
-                                href={`#${item.toLowerCase()}`}
-                                variants={linkVariants}
-                                whileHover="hover"
-                                className="text-white"
-                            >
-                                {item}
-                            </motion.a>
-                        </motion.div>
-                    ))}
-                </motion.div>
-
-                <motion.div
-                    variants={containerVariants}
-                    className="flex justify-center gap-8 mb-16 text-2xl"
-                >
-                    {[
-                        { icon: <BsLinkedin />, href: "https://www.linkedin.com/in/d-n-singh-49b85b1b2/" },
-                        { icon: <BsGithub />, href: "https://github.com/DNSingh-15" },
-                        { icon: <BsInstagram />, href: "https://instagram.com/__dnsingh_15__" },
-                        { icon: <BsTwitter />, href: "https://twitter.com/DNSingh_15" }
-                    ].map((social, index) => (
-                        <motion.a
-                            key={index}
-                            variants={itemVariants}
-                            whileHover="hover"
-                            href={social.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-white"
-                        >
-                            {social.icon}
-                        </motion.a>
-                    ))}
-                </motion.div>
-
-                <motion.div
-                    variants={itemVariants}
-                    className="text-gray-300 text-xs sm:text-sm"
-                >
-                    &copy; {new Date().getFullYear()} D N Singh. All rights reserved.
-                </motion.div>
-            </motion.div>
-        </footer>
-    );
-};
-
-export default Footer;
+              <LuArrowUp />
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
